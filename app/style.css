@@ -1,0 +1,86 @@
+
+
+html, body, [class*="css"] {
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+
+.main {
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 20px;
+    padding: 20px;
+}
+
+
+[data-testid="stSidebar"] {
+    background: rgba(15, 23, 42, 0.95);
+}
+
+[data-testid="stSidebar"] * {
+    color: white;
+}
+
+
+
+h1 {
+    color: #ffffff;
+    text-align: center;
+    font-size: 48px;
+    font-weight: bold;
+    text-shadow: 2px 2px 20px #00f2ff;
+}
+
+h2, h3 {
+    color: white;
+}
+
+
+
+[data-testid="metric-container"] {
+    background: rgba(195, 26, 26, 0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 15px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+
+
+
+.stButton > button {
+    width: 100%;
+    border-radius: 12px;
+    height: 3.2em;
+    font-size: 18px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #2563eb, #00c6ff);
+    color: white;
+    border: none;
+    transition: 0.3s;
+}
+
+.stButton > button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px #00c6ff;
+}
+
+
+
+.stNumberInput input {
+    background-color: rgba(255,255,255,0.1);
+    color: rgb(11, 11, 11);
+    border-radius: 10px;
+}
+
+.stSelectbox div {
+    background-color: rgba(238, 238, 239, 0.1);
+    color: rgb(6, 6, 6);
+    border-radius: 10px;
+}
+
+
+.stDataFrame {
+    background: rgba(255,255,255,0.08);
+    border-radius: 15px;
+}
