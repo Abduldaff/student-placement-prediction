@@ -1,218 +1,256 @@
 
-/* =========================================================
-MAIN APP BACKGROUND
-========================================================= */
+:root {
+    --ink: #162033;
+    --muted: #667085;
+    --paper: #f7f8fa;
+    --panel: #ffffff;
+    --line: #e7e9ee;
+    --coral: #f26b4f;
+    --teal: #159a91;
+    --shadow: 0 18px 50px rgba(22, 32, 51, 0.10);
+}
 
 .stApp {
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+    background: #eef1f5;
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.stApp > header { background: transparent; }
+
+.block-container {
+    max-width: 1420px;
+    padding: 2.5rem 3rem 4rem;
+    background: var(--paper);
+    border-radius: 0 0 26px 26px;
+    box-shadow: var(--shadow);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--ink) !important;
+    font-family: Georgia, 'Times New Roman', serif;
+    letter-spacing: 0;
+}
+
+h1 { font-size: clamp(2.3rem, 4vw, 4.4rem) !important; line-height: 1.02; }
+h2 { font-size: 2rem !important; }
+h3 { font-size: 1.35rem !important; }
+
+[data-testid="stSidebar"] {
+    background: var(--ink);
+    border-right: 0;
+    box-shadow: 8px 0 30px rgba(22, 32, 51, 0.12);
+}
+
+[data-testid="stSidebar"] {
+    padding: 1.2rem 0.8rem;
+}
+
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] .stRadio p,
+[data-testid="stSidebar"] .stRadio span,
+[data-testid="stSidebar"] .stSelectbox label {
+    color: #dbe4f2 !important;
     font-family: 'Segoe UI', sans-serif;
 }
 
-/* =========================================================
-MAIN TITLE
-========================================================= */
-
-h1 {
-    color: white !important;
-    text-align: center;
-    font-weight: bold;
-    font-size: 45px !important;
-    text-shadow: 2px 2px 10px black;
+[data-testid="stSidebar"] [data-baseweb="select"] {
+    min-height: 2.75rem;
+    border: 1px solid #40506b;
+    border-radius: 8px;
+    background: #ffffff;
 }
 
-/* =========================================================
-SUBHEADINGS
-========================================================= */
-
-h2, h3, h4 {
-    color: #ffffff !important;
-    font-weight: bold;
+[data-testid="stSidebar"] [data-baseweb="select"] * {
+    color: var(--ink) !important;
+    font-family: 'Segoe UI', sans-serif;
 }
 
-/* =========================================================
-GLASS EFFECT CONTAINERS
-========================================================= */
-
-.block-container {
-
-    background: rgba(149, 247, 84, 0.45);
-
-    padding: 2rem;
-
-    border-radius: 20px;
-
-    backdrop-filter: blur(10px);
-
-    box-shadow: 0 8px 32px rgba(8, 7, 7, 0.4);
-
-    margin-top: 20px;
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    color: #f5f7fb;
+    font-family: 'Segoe UI', sans-serif;
 }
 
-/* =========================================================
-SIDEBAR
-========================================================= */
-
-[data-testid="stSidebar"] {
-
-    background: rgba(235, 171, 171, 0.75);
-
-    backdrop-filter: blur(12px);
-
-    border-right: 1px solid rgb(255, 255, 255);
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0.2rem 0 1.8rem;
+    color: #ffffff;
+    font-family: 'Segoe UI', sans-serif;
 }
 
-/* =========================================================
-SIDEBAR TEXT
-========================================================= */
+.sidebar-brand > span { font-size: 1.7rem; }
+.sidebar-brand strong { display: block; font-size: 1.15rem; line-height: 1.1; }
+.sidebar-brand small { display: block; margin-top: 0.2rem; color: #9eacc2; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
 
-[data-testid="stSidebar"] * {
-
-    color: rgb(5, 5, 5) !important;
+[data-testid="stSidebar"] .stButton > button {
+    min-height: 2.6rem;
+    margin-top: 0.8rem;
+    background: #f26b4f;
 }
 
-/* =========================================================
-BUTTONS
-========================================================= */
+[data-testid="stSidebar"] .stButton > button:hover { background: #ff876c; }
 
-.stButton > button {
-
+.stButton > button,
+.stFormSubmitButton > button {
     width: 100%;
-
-    border-radius: 12px;
-
-    height: 3.2em;
-
-    background: linear-gradient(
-        135deg,
-        #00c6ff,
-        #0072ff
-    );
-
-    color: white;
-
-    font-size: 18px;
-
-    font-weight: bold;
-
-    border: none;
-
-    transition: 0.3s;
+    min-height: 2.9rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--coral);
+    color: #ffffff;
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: 700;
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
 }
 
-/* =========================================================
-BUTTON HOVER
-========================================================= */
-
-.stButton > button:hover {
-
-    transform: scale(1.03);
-
-    background: linear-gradient(
-        135deg,
-        #43e97b,
-        #38f9d7
-    );
-
-    color: black;
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background: #d9573d;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(242, 107, 79, 0.25);
 }
-
-/* =========================================================
-METRIC CARDS
-========================================================= */
 
 [data-testid="metric-container"] {
-
-    background: rgba(255,255,255,0.1);
-
-    border-radius: 15px;
-
-    padding: 15px;
-
-    box-shadow: 0 4px 20px rgba(115, 247, 95, 0.3);
-
-    backdrop-filter: blur(6px);
+    min-height: 118px;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+    box-shadow: 0 8px 24px rgba(22, 32, 51, 0.06);
 }
 
-/* =========================================================
-INPUT BOXES
-========================================================= */
+[data-testid="stMetricLabel"] { color: var(--muted) !important; font-family: 'Segoe UI', sans-serif; }
+[data-testid="stMetricValue"] { color: var(--ink) !important; font-family: 'Segoe UI', sans-serif; }
 
-.stTextInput > div > div > input,
-.stNumberInput input {
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea,
+.stSelectbox [data-baseweb="select"],
+.stMultiSelect [data-baseweb="select"] {
+    border: 1px solid #d8dde6;
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--ink);
+}
 
-    background-color: rgba(247, 246, 246, 0.15);
+.stTextInput label, .stNumberInput label, .stSelectbox label,
+.stMultiSelect label, .stTextArea label { color: var(--ink) !important; }
 
-    color: rgb(8, 8, 8);
+.stProgress > div > div > div > div { background: var(--teal); }
+[data-testid="stDataFrame"] { border: 1px solid var(--line); border-radius: 10px; }
+.stSuccess, .stWarning, .stError, .stInfo { border-radius: 8px; }
 
+.dashboard-hero {
+    position: relative;
+    overflow: hidden;
+    margin: 0 0 1.7rem;
+    padding: 2.4rem 2.6rem;
+    border-radius: 18px;
+    background: linear-gradient(115deg, #162033 0%, #233451 68%, #2b6f72 100%);
+    color: #ffffff;
+    box-shadow: 0 18px 36px rgba(22, 32, 51, 0.22);
+}
+
+.dashboard-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 1.35rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.dashboard-heading h1 { margin: 0.2rem 0 0; font-size: 2.3rem !important; }
+.dashboard-heading p { margin: 0.35rem 0 0; color: var(--muted); font: 0.9rem 'Segoe UI', sans-serif; }
+.dashboard-user-badge { display: flex; flex-direction: column; align-items: flex-end; color: var(--ink); font: 0.84rem 'Segoe UI', sans-serif; }
+.dashboard-user-badge span { margin-top: 0.2rem; color: var(--muted); font-size: 0.72rem; }
+
+.dashboard-metric {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 92px;
+    padding: 0.85rem;
+    border: 1px solid var(--line);
     border-radius: 10px;
+    background: var(--panel);
+    box-shadow: 0 5px 16px rgba(22, 32, 51, 0.045);
 }
 
-/* =========================================================
-SELECT BOX
-========================================================= */
+.dashboard-metric > div:last-child { min-width: 0; }
+.dashboard-metric span, .dashboard-metric small { display: block; color: var(--muted); font: 0.68rem 'Segoe UI', sans-serif; white-space: nowrap; }
+.dashboard-metric strong { display: block; margin: 0.18rem 0; color: var(--ink); font: 700 1.35rem 'Segoe UI', sans-serif; }
+.dashboard-metric small { color: #8a93a3; font-size: 0.62rem; }
+.metric-icon { display: grid; flex: 0 0 34px; place-items: center; width: 34px; height: 34px; border-radius: 9px; font-size: 0.75rem; }
+.metric-blue .metric-icon { background: #e7efff; color: #3674dd; }
+.metric-green .metric-icon { background: #e4f7ef; color: #159a91; }
+.metric-purple .metric-icon { background: #eee9ff; color: #7654c5; }
+.metric-orange .metric-icon { background: #fff0e4; color: #e97a2e; }
+.metric-teal .metric-icon { background: #e0f5f2; color: #168d83; }
 
-.stSelectbox div[data-baseweb="select"] {
+.chart-panel { min-height: 0; padding-bottom: 0.2rem; }
+.chart-panel h3, .recent-panel h3, .funnel-panel h3 { font: 700 0.95rem 'Segoe UI', sans-serif; }
+.chart-panel .panel-caption, .recent-panel .panel-caption, .funnel-panel .panel-caption { font-size: 0.75rem; }
+.recent-panel { min-height: 0; padding-bottom: 0.7rem; }
+.recent-panel + [data-testid="stDataFrame"] { margin-top: -0.5rem; }
+.funnel-panel { min-height: 0; }
+.funnel-row { display: grid; grid-template-columns: 5.2rem 1fr 3rem; align-items: center; gap: 0.55rem; margin: 1.05rem 0; color: var(--muted); font: 0.75rem 'Segoe UI', sans-serif; }
+.funnel-row > div { height: 0.48rem; overflow: hidden; border-radius: 999px; background: #edf0f5; }
+.funnel-row i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #3c78e5, #73a0f0); }
+.funnel-row strong { color: var(--ink); text-align: right; font-size: 0.75rem; }
+.funnel-note { margin-top: 1.2rem; padding-top: 0.8rem; border-top: 1px solid var(--line); color: var(--muted); font: 0.75rem 'Segoe UI', sans-serif; }
+.funnel-note strong { color: var(--teal); }
 
-    background-color: rgba(255,255,255,0.15);
-
-    border-radius: 10px;
+.dashboard-hero::after {
+    content: '';
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    right: -70px;
+    top: -100px;
+    border: 36px solid rgba(242, 107, 79, 0.7);
+    border-radius: 50%;
 }
 
-/* =========================================================
-DATAFRAME
-========================================================= */
+.dashboard-hero h1 { position: relative; z-index: 1; margin: 0; color: #ffffff !important; }
+.dashboard-hero p { position: relative; z-index: 1; max-width: 620px; margin: 0.8rem 0 0; color: #dbe7ef; font: 1rem/1.6 'Segoe UI', sans-serif; }
+.dashboard-eyebrow { position: relative; z-index: 1; margin-bottom: 0.65rem; color: #ffae98; font: 700 0.78rem/1 'Segoe UI', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
 
-[data-testid="stDataFrame"] {
+.dashboard-section-title { margin: 1.8rem 0 0.8rem; color: var(--muted); font: 700 0.78rem/1 'Segoe UI', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
+.dashboard-card { min-height: 125px; padding: 1.35rem; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 0 8px 24px rgba(22, 32, 51, 0.05); }
+.dashboard-card h3 { margin: 0 0 0.4rem; }
+.dashboard-card p { margin: 0; color: var(--muted); font: 0.92rem/1.5 'Segoe UI', sans-serif; }
+.dashboard-card strong { color: var(--teal); }
 
-    background: rgba(255,255,255,0.08);
-
-    border-radius: 15px;
-}
-
-/* =========================================================
-SUCCESS MESSAGE
-========================================================= */
-
-.stSuccess {
-
+.dashboard-panel {
+    min-height: 260px;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
     border-radius: 12px;
+    background: var(--panel);
+    box-shadow: 0 8px 24px rgba(22, 32, 51, 0.05);
 }
 
+.dashboard-panel h3 { margin: 0; }
+.panel-caption { margin: 0.35rem 0 1rem; color: var(--muted); font: 0.88rem/1.45 'Segoe UI', sans-serif; }
+.focus-panel { background: #162033; border-color: #162033; color: #ffffff; }
+.focus-panel h3 { color: #ffffff !important; }
+.focus-panel .panel-caption { color: #b9c6d8; }
+.focus-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.12); color: #dbe4f2; font: 0.85rem 'Segoe UI', sans-serif; }
+.focus-row strong { color: #ffae98; }
+.focus-note { margin-top: 1rem; color: #b9c6d8; font: 0.8rem/1.5 'Segoe UI', sans-serif; }
+
+footer { visibility: hidden; }
+
+@media (max-width: 800px) {
+    .block-container { padding: 1.3rem 1rem 3rem; }
+    .dashboard-hero { padding: 1.7rem 1.4rem; }
+    .dashboard-heading { align-items: flex-start; flex-direction: column; gap: 0.8rem; }
+    .dashboard-user-badge { align-items: flex-start; }
+}
 /* =========================================================
-WARNING MESSAGE
-========================================================= */
-
-.stWarning {
-
-    border-radius: 12px;
-}
-
-/* =========================================================
-ERROR MESSAGE
-========================================================= */
-
-.stError {
-
-    border-radius: 12px;
-}
-
-/* =========================================================
-PROGRESS BAR
-========================================================= */
-
-.stProgress > div > div > div > div {
-
-    background-color: #00ffae;
-}
-
-/* =========================================================
-FOOTER
-========================================================= */
-
-footer {
-
-    visibility: hidden;
-}
 

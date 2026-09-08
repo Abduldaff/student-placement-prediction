@@ -5,6 +5,7 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
+import plotly.express as px
 import pickle
 import time
 import os
@@ -392,7 +393,10 @@ dataset = load_dataset()
 # SIDEBAR
 # =========================================================
 
-st.sidebar.title("📌 Navigation")
+st.sidebar.markdown(
+    "<div class='sidebar-brand'><span>📌</span><div><strong>Placement</strong><small>Workspace</small></div></div>",
+    unsafe_allow_html=True
+)
 
 menu = st.sidebar.selectbox(
     "Choose Menu",
@@ -419,54 +423,104 @@ if st.sidebar.button("🚪 Logout"):
 
 if menu == "🏠 Home":
 
-    st.title("🎓 Student Placement Prediction System")
+    placed = dataset[dataset["PlacementStatus"] == "Placed"].shape[0]
+    not_placed = len(dataset) - placed
+    placement_rate = placed / len(dataset) * 100 if len(dataset) else 0
+    training_rate = (dataset["PlacementTraining"].astype(str).str.strip().str.lower() == "yes").mean() * 100
+    average_cgpa = dataset["CGPA"].mean()
+    average_aptitude = dataset["AptitudeTestScore"].mean()
+    history = fetch_all_predictions()
 
-    st.markdown("---")
+    st.markdown(f"""
+    <section class="dashboard-heading">
+        <div>
+            <div class="dashboard-eyebrow">Student success workspace</div>
+            <h1>Placement Dashboard</h1>
+            <p>Overview of placement outcomes, student readiness, and model activity.</p>
+        </div>
+        <div class="dashboard-user-badge"><strong>{st.session_state.full_name or st.session_state.username}</strong><span>Placement user</span></div>
+    </section>
+    """, unsafe_allow_html=True)
 
-    st.subheader("🚀 AI Based Placement Prediction Platform")
+    metric_col1, metric_col2, metric_col3, metric_col4, metric_col5 = st.columns(5)
+    metrics = [
+        (metric_col1, "Students registered", f"{len(dataset):,}", "Dataset records", "metric-blue"),
+        (metric_col2, "Placed students", f"{placed:,}", "Observed outcomes", "metric-green"),
+        (metric_col3, "Placement rate", f"{placement_rate:.1f}%", "Dataset outcome rate", "metric-purple"),
+        (metric_col4, "Average CGPA", f"{average_cgpa:.1f}", "Academic baseline", "metric-orange"),
+        (metric_col5, "Aptitude average", f"{average_aptitude:.1f}", "Out of 100", "metric-teal")
+    ]
+    for metric_column, label, value, caption, tone in metrics:
+        with metric_column:
+            st.markdown(f"""
+            <div class="dashboard-metric {tone}">
+                <div class="metric-icon">●</div>
+                <div><span>{label}</span><strong>{value}</strong><small>{caption}</small></div>
+            </div>
+            """, unsafe_allow_html=True)
 
-    col1, col2, col3 = st.columns(3)
+    st.markdown('<div class="dashboard-section-title">Placement overview</div>', unsafe_allow_html=True)
+    chart_col, status_col, readiness_col = st.columns([1.45, 1, 1])
 
-    with col1:
+    with chart_col:
+        st.markdown("<div class='dashboard-panel chart-panel'><h3>Academic readiness by outcome</h3><p class='panel-caption'>How core profile signals differ between placed and not placed students.</p></div>", unsafe_allow_html=True)
+        comparison_chart_data = pd.DataFrame({
+            "Indicator": ["CGPA", "Aptitude", "Projects", "Internships"],
+            "Placed": [
+                dataset.loc[dataset["PlacementStatus"] == "Placed", "CGPA"].mean(),
+                dataset.loc[dataset["PlacementStatus"] == "Placed", "AptitudeTestScore"].mean() / 10,
+                dataset.loc[dataset["PlacementStatus"] == "Placed", "Projects"].mean(),
+                dataset.loc[dataset["PlacementStatus"] == "Placed", "Internships"].mean()
+            ],
+            "Not Placed": [
+                dataset.loc[dataset["PlacementStatus"] != "Placed", "CGPA"].mean(),
+                dataset.loc[dataset["PlacementStatus"] != "Placed", "AptitudeTestScore"].mean() / 10,
+                dataset.loc[dataset["PlacementStatus"] != "Placed", "Projects"].mean(),
+                dataset.loc[dataset["PlacementStatus"] != "Placed", "Internships"].mean()
+            ]
+        }).melt("Indicator", var_name="Outcome", value_name="Average")
+        comparison_chart = px.bar(comparison_chart_data, x="Indicator", y="Average", color="Outcome", barmode="group", height=275, color_discrete_map={"Placed": "#159a91", "Not Placed": "#8a6bd1"})
+        comparison_chart.update_layout(margin=dict(l=10, r=10, t=5, b=10), legend_title_text="", font=dict(family="Segoe UI"))
+        st.plotly_chart(comparison_chart, use_container_width=True, config={"displayModeBar": False})
 
-        st.metric(
-            "Total Students",
-            len(dataset)
-        )
+    with status_col:
+        st.markdown("<div class='dashboard-panel chart-panel'><h3>Placement status</h3><p class='panel-caption'>Observed student outcomes.</p></div>", unsafe_allow_html=True)
+        status_chart = px.pie(names=["Placed", "Not Placed"], values=[placed, not_placed], hole=0.64, height=275, color_discrete_sequence=["#159a91", "#8a6bd1"])
+        status_chart.update_layout(margin=dict(l=5, r=5, t=5, b=5), showlegend=True, legend_title_text="")
+        st.plotly_chart(status_chart, use_container_width=True, config={"displayModeBar": False})
 
-    with col2:
+    with readiness_col:
+        st.markdown("<div class='dashboard-panel chart-panel'><h3>Readiness signals</h3><p class='panel-caption'>Coverage across key preparation activities.</p></div>", unsafe_allow_html=True)
+        readiness_chart = px.pie(names=["Training", "No training"], values=[training_rate, 100 - training_rate], hole=0.64, height=275, color_discrete_sequence=["#f26b4f", "#e7e9ee"])
+        readiness_chart.update_layout(margin=dict(l=5, r=5, t=5, b=5), showlegend=True, legend_title_text="")
+        st.plotly_chart(readiness_chart, use_container_width=True, config={"displayModeBar": False})
 
-        placed = dataset[
-            dataset["PlacementStatus"] == "Placed"
-        ].shape[0]
+    st.markdown('<div class="dashboard-section-title">Activity and priorities</div>', unsafe_allow_html=True)
+    recent_col, funnel_col = st.columns([1.5, 1])
 
-        st.metric(
-            "Placed Students",
-            placed
-        )
+    with recent_col:
+        st.markdown("<div class='dashboard-panel recent-panel'><h3>Recent predictions</h3><p class='panel-caption'>Latest model activity from your prediction history.</p></div>", unsafe_allow_html=True)
+        if not history.empty:
+            history_columns = ["Student Name", "Desired Domain", "Placement Probability", "Prediction", "Timestamp"]
+            available_columns = [column for column in history_columns if column in history.columns]
+            recent_history = history[available_columns].head(6).copy()
+            if "Timestamp" in recent_history.columns:
+                recent_history["Timestamp"] = recent_history["Timestamp"].astype(str).str.replace("T", " ", regex=False).str[:16]
+            st.dataframe(recent_history, use_container_width=True, hide_index=True)
+        else:
+            st.info("No saved predictions yet. Use Single Prediction to create your first model result.")
 
-    with col3:
-
-        accuracy = 94
-
-        st.metric(
-            "Model Accuracy",
-            f"{accuracy}%"
-        )
-
-    st.markdown("---")
-
-    st.info("""
-    ✅ Predict placement chances
-
-    ✅ Analyze student performance
-
-    ✅ View leaderboard
-
-    ✅ AI Career Guidance
-
-    ✅ Professional Analytics Dashboard
-    """)
+    with funnel_col:
+        st.markdown("<div class='dashboard-panel funnel-panel'><h3>Placement funnel</h3><p class='panel-caption'>Dataset progression by readiness milestones.</p></div>", unsafe_allow_html=True)
+        funnel_items = [
+            ("Registered", len(dataset)),
+            ("Training", round(len(dataset) * training_rate / 100)),
+            ("Placed", placed)
+        ]
+        for label, value in funnel_items:
+            width = value / len(dataset) * 100 if len(dataset) else 0
+            st.markdown(f"<div class='funnel-row'><span>{label}</span><div><i style='width:{width:.1f}%'></i></div><strong>{value:,}</strong></div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='funnel-note'>Model confidence baseline: <strong>94%</strong></div>", unsafe_allow_html=True)
 
 # =========================================================
 # SINGLE PREDICTION
